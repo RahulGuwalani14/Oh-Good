@@ -160,8 +160,21 @@
             "<li>Delivering PAN India</li>" +
           "</ul></div>" +
         "</div>" +
-        '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + " OH GOOD! All rights reserved.</span><span>Bulk orders only &middot; PAN India delivery</span></div>" +
+        '<div class="footer-bottom"><span class="footer-copy">&copy; ' + new Date().getFullYear() + " OH GOOD! All rights reserved.</span><span>Bulk orders only &middot; PAN India delivery</span></div>" +
       "</div>";
+  }
+
+  /* ---------- Hidden admin entrance ----------
+     Tap or click the "© OH GOOD!" line in the footer 5 times within 3 seconds. */
+  var copyEl = document.querySelector(".footer-copy");
+  if (copyEl) {
+    var taps = [];
+    copyEl.addEventListener("click", function () {
+      var now = Date.now();
+      taps = taps.filter(function (t) { return now - t < 3000; });
+      taps.push(now);
+      if (taps.length >= 5) { taps = []; location.href = "admin/"; }
+    });
   }
 
   /* ---------- Mobile sticky bar ---------- */

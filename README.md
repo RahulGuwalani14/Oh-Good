@@ -89,7 +89,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Admin panel (`/admin`)
 
-A hidden admin at **https://oh-good.vercel.app/admin** (not linked anywhere on the site) lets you manage products and site settings without touching code:
+A hidden admin at **https://oh-good.vercel.app/admin**. To reach it from the website, tap or click the "© OH GOOD! All rights reserved." line in the footer **5 times quickly** (within 3 seconds) lets you manage products and site settings without touching code:
 
 - Add, edit, reorder, hide or delete products; upload product photos.
 - Edit phone, email, location, Instagram, LinkedIn and the Web3Forms key.
