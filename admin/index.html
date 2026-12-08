@@ -6,6 +6,12 @@
   <meta name="robots" content="noindex, nofollow">
   <title>OH GOOD! Admin</title>
   <link rel="icon" href="../images/brand/favicon.png">
+  <script>
+    /* Opened as /admin (no slash): add it so config.yml is found next to this page. */
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
 </head>
 <body>
   <!-- Decap CMS: edits data/products.json, data/settings.json and uploads images, committing to GitHub. -->
