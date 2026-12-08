@@ -7,6 +7,7 @@ backend:
   branch: main
   base_url: https://ohgood-gamma.vercel.app  # Vercel project "ohgood" holds the login keys
   auth_endpoint: api/auth
+  auth_scope: public_repo  # repo is public; asks GitHub for the narrower permission
   commit_messages:
     update: "Admin: update {{slug}}"
     uploadMedia: "Admin: upload {{path}}"
