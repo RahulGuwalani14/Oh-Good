@@ -99,4 +99,4 @@ Sign-in uses GitHub. Only GitHub accounts with write access to `RahulGuwalani14/
 
 Data files: products in `data/products.json`, settings in `data/settings.json`, photos in `images/products/`.
 
-One-time setup: a GitHub OAuth App whose callback URL is `https://oh-good.vercel.app/api/callback`, with its Client ID and Client Secret saved in Vercel as the environment variables `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+One-time setup: a GitHub OAuth App ("OH GOOD! Admin") whose callback URL is `https://ohgood-gamma.vercel.app/api/callback`, with its Client ID and Client Secret saved in the Vercel project **ohgood** as the environment variables `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.

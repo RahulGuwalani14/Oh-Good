@@ -5,7 +5,7 @@ backend:
   name: github
   repo: RahulGuwalani14/Oh-Good
   branch: main
-  base_url: https://oh-good.vercel.app
+  base_url: https://ohgood-gamma.vercel.app  # Vercel project "ohgood" holds the login keys
   auth_endpoint: api/auth
   commit_messages:
     update: "Admin: update {{slug}}"
