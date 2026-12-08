@@ -86,3 +86,17 @@ Defined at the top of `css/style.css`:
 ## Preview locally
 
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+
+## Admin panel (`/admin`)
+
+A hidden admin at **https://oh-good.vercel.app/admin** (not linked anywhere on the site) lets you manage products and site settings without touching code:
+
+- Add, edit, reorder, hide or delete products; upload product photos.
+- Edit phone, email, location, Instagram, LinkedIn and the Web3Forms key.
+- Click **Publish**: the change is saved to this GitHub repo and the live site updates in about a minute.
+
+Sign-in uses GitHub. Only GitHub accounts with write access to `RahulGuwalani14/Oh-Good` can save changes. To give someone else admin access, add them as a collaborator on the repo.
+
+Data files: products in `data/products.json`, settings in `data/settings.json`, photos in `images/products/`.
+
+One-time setup: a GitHub OAuth App whose callback URL is `https://oh-good.vercel.app/api/callback`, with its Client ID and Client Secret saved in Vercel as the environment variables `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
