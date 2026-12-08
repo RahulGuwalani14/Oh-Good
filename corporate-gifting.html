@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Corporate Gifting | OH GOOD! Bulk Gifting</title>
-  <meta name="description" content="Corporate gift hampers, employee welcome kits, bottles, diaries, pens and stationery, desk accessories and customised gift sets, all branded with your logo. Bulk orders, PAN India delivery.">
+  <meta name="description" content="Considered gifts that carry your brand with quiet confidence: from welcome kits for new joiners to hampers that thank your most valued clients. Bulk orders, PAN India delivery.">
   <meta name="theme-color" content="#4a031b">
   <meta property="og:title" content="OH GOOD! | Thoughtful Gifting for Every Occasion">
   <meta property="og:description" content="Curated and customised bulk gifting for corporates, weddings and festive occasions. PAN India delivery.">
@@ -15,29 +15,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="corporate">
+<body data-page="corporate" data-cat="corporate">
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header"></header>
 
   <main id="main">
+    <!-- Category text, banner and products come from data/categories.json and data/products.json (edit in /admin) -->
     <section class="page-hero">
       <div class="wrap">
-        <p class="breadcrumb reveal"><a href="index.html">Home</a> &nbsp;/&nbsp; Corporate Gifting</p>
+        <p class="breadcrumb reveal"><a href="index.html">Home</a> &nbsp;/&nbsp; <span data-cat-field="title">Corporate Gifting</span></p>
         <div class="reveal">
-          <span class="eyebrow">For teams, clients &amp; partners</span>
-          <h1 class="display">Corporate <em>Gifting</em></h1>
-          <p class="lede">Considered gifts that carry your brand with quiet confidence: from welcome kits for new joiners to hampers that thank your most valued clients.</p>
+          <span class="eyebrow" data-cat-field="kicker">For teams, clients &amp; partners</span>
+          <h1 class="display" data-cat-field="title">Corporate Gifting</h1>
+          <p class="lede" data-cat-field="intro">Considered gifts that carry your brand with quiet confidence: from welcome kits for new joiners to hampers that thank your most valued clients.</p>
         </div>
-        <!-- Category banner: replace images/banners/corporate.svg with your own photo -->
-        <div class="page-banner reveal"><img src="images/banners/corporate.svg" alt="Corporate Gifting by OH GOOD!" width="1600" height="1000"></div>
+        <div class="page-banner reveal"><img data-cat-field="banner" src="images/banners/corporate.svg" alt="Corporate Gifting by OH GOOD!" width="1600" height="1000"></div>
       </div>
     </section>
 
     <section class="section" style="padding-top:24px">
       <div class="wrap">
         <div class="bulk-note reveal"><span>&#10022;</span><p style="margin:0"><strong>Bulk orders only.</strong> Every product can be ordered from 50 units upwards and customised to your requirement. Tap <em>Enquire Now</em> on any product to get a quote.</p></div>
-        <!-- Products are loaded from js/products.js (category: "corporate") -->
-        <div class="product-grid" data-products="corporate"></div>
+        <div class="product-grid" data-products="corporate" data-products-current></div>
       </div>
     </section>
 
@@ -46,14 +45,14 @@
         <span class="eyebrow">Something Specific in Mind?</span>
         <h2 class="h2">Don't see exactly what you need? <em>We'll curate it.</em></h2>
         <p class="lede">Tell us the occasion, quantity and budget, and we'll put together options for you.</p>
-        <div class="cta-actions"><button type="button" class="btn" data-enquire="Custom Corporate Gifting Requirement">Share Your Requirement</button></div>
+        <div class="cta-actions"><button type="button" class="btn" data-enquire="Custom Corporate Gifting Requirement" data-cat-enquire>Share Your Requirement</button></div>
       </div>
     </section>
 
     <section class="section section--tight">
       <div class="wrap">
         <span class="eyebrow reveal">More Collections</span>
-        <div class="other-cats reveal"><a href="marriage-return-favours.html">Marriage Return Favours <span data-icon="arrow"></span></a><a href="festive-gifting.html">Festive Gifting <span data-icon="arrow"></span></a></div>
+        <div class="other-cats reveal" data-other-cats></div>
       </div>
     </section>
   </main>

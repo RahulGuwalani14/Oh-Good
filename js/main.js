@@ -17,8 +17,21 @@
   /* Load products and settings saved by the admin panel, then build the page. */
   Promise.all([
     getJSON("data/products.json").catch(function () { return null; }),
-    getJSON("data/settings.json").catch(function () { return null; })
+    getJSON("data/settings.json").catch(function () { return null; }),
+    getJSON("data/categories.json").catch(function () { return null; })
   ]).then(function (res) {
+    var LEGACY = { corporate: "corporate-gifting.html", wedding: "marriage-return-favours.html", festive: "festive-gifting.html" };
+    if (res[2] && res[2].categories && res[2].categories.length) {
+      var cats = {};
+      res[2].categories.forEach(function (c) {
+        if (!c || !c.key || !c.title) return;
+        cats[c.key] = {
+          title: c.title, kicker: c.kicker || "", intro: c.intro || "", banner: c.banner || "",
+          page: LEGACY[c.key] || ("category.html?c=" + encodeURIComponent(c.key))
+        };
+      });
+      window.OHGOOD_CATEGORIES = cats;
+    }
     var cfg = window.OHGOOD_CONFIG || {};
     var s = res[1];
     if (s) {
@@ -41,6 +54,15 @@
   var CATS = window.OHGOOD_CATEGORIES || {};
   var PRODUCTS = (window.OHGOOD_PRODUCTS || []).filter(function (p) { return p && p.name && !p.hidden; });
   var page = document.body.getAttribute("data-page") || "";
+  var CAT_KEYS = Object.keys(CATS);
+  /* Category page: which collection is this? (data-cat, or ?c= on category.html) */
+  var currentCat = document.body.getAttribute("data-cat") || "";
+  if (page === "category") {
+    var qm = location.search.match(/[?&]c=([^&]+)/);
+    currentCat = qm ? decodeURIComponent(qm[1]) : "";
+    if (!CATS[currentCat]) currentCat = CAT_KEYS[0] || "";
+    page = currentCat;
+  }
 
   document.documentElement.classList.remove("no-js");
 
@@ -74,18 +96,26 @@
   }
 
   /* ---------- Header ---------- */
-  var NAV = [
-    { key: "home", label: "Home", href: "index.html" },
-    { key: "corporate", label: "Corporate Gifting", href: "corporate-gifting.html" },
-    { key: "wedding", label: "Marriage Return Favours", href: "marriage-return-favours.html" },
-    { key: "festive", label: "Festive Gifting", href: "festive-gifting.html" },
-    { key: "about", label: "About Us", href: "about.html" },
-    { key: "contact", label: "Contact Us", href: "contact.html" }
-  ];
+  var NAV = [{ key: "home", label: "Home", href: "index.html" }]
+    .concat(CAT_KEYS.map(function (k) { return { key: k, label: CATS[k].title, href: CATS[k].page }; }))
+    .concat([
+      { key: "about", label: "About Us", href: "about.html" },
+      { key: "contact", label: "Contact Us", href: "contact.html" }
+    ]);
 
   function navItems() {
+    if (CAT_KEYS.length > 4) {
+      /* Many collections: group them under one "Collections" menu on desktop */
+      var inCat = CAT_KEYS.indexOf(page) !== -1;
+      return '<li><a href="index.html"' + (page === "home" ? ' aria-current="page"' : "") + ">Home</a></li>" +
+        '<li class="has-menu"><a href="index.html#collections"' + (inCat ? ' aria-current="page"' : "") + '>Collections</a><ul class="submenu">' +
+        CAT_KEYS.map(function (k) { return '<li><a href="' + esc(CATS[k].page) + '"' + (k === page ? ' aria-current="page"' : "") + ">" + esc(CATS[k].title) + "</a></li>"; }).join("") +
+        "</ul></li>" +
+        '<li><a href="about.html"' + (page === "about" ? ' aria-current="page"' : "") + ">About Us</a></li>" +
+        '<li><a href="contact.html"' + (page === "contact" ? ' aria-current="page"' : "") + ">Contact Us</a></li>";
+    }
     return NAV.map(function (n) {
-      return '<li><a href="' + n.href + '"' + (n.key === page ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>";
+      return '<li><a href="' + esc(n.href) + '"' + (n.key === page ? ' aria-current="page"' : "") + ">" + esc(n.label) + "</a></li>";
     }).join("");
   }
 
@@ -144,9 +174,7 @@
             "</div>" +
           "</div>" +
           '<div class="footer-col"><h4>Collections</h4><ul>' +
-            '<li><a href="corporate-gifting.html">Corporate Gifting</a></li>' +
-            '<li><a href="marriage-return-favours.html">Marriage Return Favours</a></li>' +
-            '<li><a href="festive-gifting.html">Festive Gifting</a></li>' +
+            CAT_KEYS.map(function (k) { return '<li><a href="' + esc(CATS[k].page) + '">' + esc(CATS[k].title) + "</a></li>"; }).join("") +
           "</ul></div>" +
           '<div class="footer-col"><h4>Company</h4><ul>' +
             '<li><a href="about.html">About Us</a></li>' +
@@ -209,6 +237,49 @@
     );
   }
 
+  /* ---------- Data-driven sections ---------- */
+  var ARROW = '<span data-icon="arrow"></span>';
+  var tilesEl = document.querySelector("[data-category-tiles]");
+  if (tilesEl) {
+    tilesEl.innerHTML = CAT_KEYS.map(function (k, i) {
+      var c = CATS[k];
+      return '<a class="category-tile reveal" href="' + esc(c.page) + '">' +
+        (c.banner ? '<img src="' + esc(c.banner) + '" alt="' + esc(c.title) + ' collection" loading="lazy">' : "") +
+        '<div class="tile-copy"><span class="tile-num">' + (i < 9 ? "0" : "") + (i + 1) + "</span><h3>" + esc(c.title) + "</h3>" +
+        '<span class="tile-link">Explore ' + ARROW + "</span></div></a>";
+    }).join("");
+  }
+  var featEl = document.querySelector("[data-featured-sections]");
+  if (featEl) {
+    featEl.innerHTML = CAT_KEYS.filter(function (k) {
+      return PRODUCTS.some(function (p) { return p.category === k && p.featured; });
+    }).map(function (k, i) {
+      var c = CATS[k];
+      return '<section class="section section--tight' + (i % 2 ? " section--warm" : "") + '"' + (i === 0 ? ' style="padding-top:32px"' : "") + '><div class="wrap">' +
+        '<div class="section-head-row reveal"><div class="section-head"><span class="eyebrow">Featured · ' + esc(c.title) + "</span>" +
+        '<h2 class="h2">' + esc(c.kicker || c.title) + "</h2></div>" +
+        '<a class="link-arrow" href="' + esc(c.page) + '">View all ' + ARROW + "</a></div>" +
+        '<div class="product-grid" data-products="featured:' + esc(k) + '" data-limit="3"></div></div></section>';
+    }).join("");
+  }
+  if (currentCat && CATS[currentCat]) {
+    var cc = CATS[currentCat];
+    document.querySelectorAll("[data-cat-field]").forEach(function (el) {
+      var f = el.getAttribute("data-cat-field");
+      if (f === "banner") { if (cc.banner) el.src = cc.banner; else el.parentNode.style.display = "none"; el.alt = cc.title + " by OH GOOD!"; }
+      else el.textContent = cc[f] || "";
+    });
+    document.title = cc.title + " | OH GOOD! Bulk Gifting";
+    var pc = document.querySelector("[data-products-current]");
+    if (pc) pc.setAttribute("data-products", currentCat);
+    var ce = document.querySelector("[data-cat-enquire]");
+    if (ce) ce.setAttribute("data-enquire", "Custom " + cc.title + " Requirement");
+    var oc = document.querySelector("[data-other-cats]");
+    if (oc) oc.innerHTML = CAT_KEYS.filter(function (k) { return k !== currentCat; }).map(function (k) {
+      return '<a href="' + esc(CATS[k].page) + '">' + esc(CATS[k].title) + " " + ARROW + "</a>";
+    }).join("");
+  }
+
   document.querySelectorAll("[data-products]").forEach(function (el) {
     var key = el.getAttribute("data-products");
     var limit = parseInt(el.getAttribute("data-limit") || "0", 10);
@@ -223,7 +294,7 @@
     }
     if (limit) list = list.slice(0, limit);
     el.innerHTML = list.map(productCard).join("") ||
-      '<p class="lede">New pieces are being added to this collection. <a class="link-arrow" href="contact.html">Tell us what you need</a></p>';
+      '<p class="lede" style="grid-column:1/-1">New pieces are being added to this collection. <a class="link-arrow" href="contact.html">Tell us what you need</a></p>';
   });
 
   /* ---------- Web3Forms submission ---------- */

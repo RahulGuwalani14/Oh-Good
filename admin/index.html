@@ -7,35 +7,177 @@
   <title>OH GOOD! Admin</title>
   <link rel="icon" href="../images/brand/favicon.png">
   <script>
-    /* Opened as /admin (no slash): add it so config.yml is found next to this page. */
+    /* Opened as /admin (no slash): add it so relative files load. */
     if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
       location.replace(location.pathname + "/" + location.search + location.hash);
     }
   </script>
-  <script>
-    /* Sign-in without popups: the login button sends this window to GitHub and back. */
-    (function () {
-      var m = location.hash.match(/decap_token=([^&]+)/);
-      if (m) {
-        try {
-          localStorage.setItem("decap-cms-user", JSON.stringify({ token: decodeURIComponent(m[1]), backendName: "github" }));
-        } catch (e) {}
-        history.replaceState(null, "", location.pathname + "#/");
-      }
-      var realOpen = window.open;
-      window.open = function (url) {
-        if (typeof url === "string" && url.indexOf("/api/auth?") !== -1) {
-          var back = location.origin + location.pathname;
-          location.href = url + "&return=" + encodeURIComponent(back);
-          return { close: function () {}, focus: function () {}, closed: false };
-        }
-        return realOpen.apply(window, arguments);
-      };
-    })();
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <!-- Decap CMS: edits data/products.json, data/settings.json and uploads images, committing to GitHub. -->
-  <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+  <!-- Login -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <img src="../images/brand/logo.png" alt="OH GOOD!" class="login-logo">
+      <h1>Catalogue Manager</h1>
+      <p>Sign in with the GitHub account that manages the website.</p>
+      <button type="button" class="btn" id="login-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+        Sign in with GitHub
+      </button>
+      <p class="login-error" id="login-error" role="alert"></p>
+      <a class="login-back" href="../">← Back to website</a>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="../" class="brand" title="View website"><img src="../images/brand/logo.png" alt="OH GOOD!"></a>
+        <nav class="tabs" role="tablist">
+          <button role="tab" class="tab is-active" data-tab="products" aria-selected="true">Products</button>
+          <button role="tab" class="tab" data-tab="categories" aria-selected="false">Categories</button>
+          <button role="tab" class="tab" data-tab="settings" aria-selected="false">Settings</button>
+        </nav>
+        <div class="topbar-right">
+          <a href="../" target="_blank" rel="noopener" class="link">View site ↗</a>
+          <button type="button" class="link" id="logout-btn">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Products -->
+      <section id="tab-products" class="panel">
+        <div class="panel-head">
+          <div>
+            <h1>Products</h1>
+            <p class="muted" id="product-count"></p>
+          </div>
+          <button type="button" class="btn" id="add-btn">+ Add product</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="filters" role="group" aria-label="Filter by category"></div>
+          <input type="search" id="search" class="search" placeholder="Search products…" aria-label="Search products">
+        </div>
+
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>No products here yet. Click <strong>+ Add product</strong> to create one.</p>
+      </section>
+
+      <!-- Categories -->
+      <section id="tab-categories" class="panel" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Categories</h1>
+            <p class="muted">Each category gets its own page and menu link. Use the arrows to set the order.</p>
+          </div>
+          <button type="button" class="btn" id="add-cat-btn">+ Add category</button>
+        </div>
+        <div class="cat-list" id="cat-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="panel" hidden>
+        <div class="panel-head"><div><h1>Settings</h1><p class="muted">Contact details and links shown on the website.</p></div></div>
+        <form id="settings-form" class="card settings">
+          <label class="field"><span>Phone number</span><input name="phone" type="text"></label>
+          <label class="field"><span>Email address (shown on site)</span><input name="email" type="email"></label>
+          <label class="field"><span>Location</span><input name="location" type="text"></label>
+          <label class="field"><span>Instagram URL</span><input name="instagram" type="url"></label>
+          <label class="field"><span>LinkedIn URL</span><input name="linkedin" type="url"></label>
+          <label class="field"><span>Web3Forms access key</span><input name="web3formsAccessKey" type="text" autocomplete="off">
+            <small>From web3forms.com. Enquiries are emailed to the address the key was created for.</small></label>
+        </form>
+      </section>
+    </main>
+
+    <!-- Publish bar -->
+    <div class="publish-bar" id="publish-bar" hidden>
+      <span id="publish-text">You have unsaved changes</span>
+      <div class="publish-actions">
+        <button type="button" class="btn btn--ghost-light" id="discard-btn">Discard</button>
+        <button type="button" class="btn btn--light" id="publish-btn">Publish to website</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Edit product</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <form id="product-form" class="drawer-body" novalidate>
+        <div class="photo" id="photo">
+          <img id="photo-img" alt="">
+          <div class="photo-empty" id="photo-empty">
+            <strong>Add product photo</strong>
+            <span>Click or drop an image here</span>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" hidden>
+          <button type="button" class="photo-change" id="photo-change">Change photo</button>
+        </div>
+        <label class="field"><span>Product name *</span><input name="name" required maxlength="80"></label>
+        <div class="field"><span>Category *</span>
+          <div class="seg" id="cat-seg"></div>
+        </div>
+        <label class="field"><span>Short description</span><textarea name="description" rows="3" maxlength="300"></textarea></label>
+        <label class="field"><span>Customisation options <em>(optional)</em></span><input name="customisation" maxlength="160" placeholder="e.g. Logo on box, personalised note card"></label>
+        <label class="field"><span>Price <em>(optional, leave empty to hide)</em></span><input name="price" maxlength="60" placeholder="e.g. From ₹450 per unit"></label>
+        <label class="toggle"><input type="checkbox" name="featured"><span class="track"></span><span>Show on homepage <em>(first 3 per category)</em></span></label>
+        <label class="toggle"><input type="checkbox" name="hidden"><span class="track"></span><span>Hide from website</span></label>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn--danger-ghost" id="delete-btn">Delete</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+        <button type="button" class="btn" id="save-btn">Save</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Category drawer -->
+  <div class="drawer" id="cat-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cat-drawer-title">
+      <div class="drawer-head">
+        <h2 id="cat-drawer-title">Edit category</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <form id="cat-form" class="drawer-body" novalidate>
+        <div class="photo photo--wide" id="cat-photo">
+          <img id="cat-photo-img" alt="">
+          <div class="photo-empty"><strong>Add banner photo</strong><span>Landscape works best. Click or drop an image.</span></div>
+          <input type="file" id="cat-photo-input" accept="image/*" hidden>
+          <button type="button" class="photo-change">Change photo</button>
+        </div>
+        <label class="field"><span>Category name *</span><input name="title" required maxlength="60" placeholder="e.g. Baby Shower Gifting"></label>
+        <label class="field"><span>Short tagline</span><input name="kicker" maxlength="80" placeholder="e.g. For new arrivals &amp; celebrations"></label>
+        <label class="field"><span>Introduction</span><textarea name="intro" rows="4" maxlength="400" placeholder="One or two sentences shown at the top of the category page."></textarea></label>
+        <p class="form-error" id="cat-form-error" role="alert"></p>
+      </form>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn--danger-ghost" id="cat-delete-btn">Delete</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+        <button type="button" class="btn" id="cat-save-btn">Save</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="loading" id="loading"><span></span></div>
+
+  <script src="../js/categories.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>

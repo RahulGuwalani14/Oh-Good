@@ -89,14 +89,15 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Admin panel (`/admin`)
 
-A hidden admin at **https://oh-good.vercel.app/admin**. To reach it from the website, tap or click the "© OH GOOD! All rights reserved." line in the footer **5 times quickly** (within 3 seconds) lets you manage products and site settings without touching code:
+A hidden **Catalogue Manager** at **https://oh-good.vercel.app/admin**. To reach it from the website, tap or click the "© OH GOOD! All rights reserved." line in the footer **5 times quickly** (within 3 seconds).
 
-- Add, edit, reorder, hide or delete products; upload product photos.
-- Edit phone, email, location, Instagram, LinkedIn and the Web3Forms key.
-- Click **Publish**: the change is saved to this GitHub repo and the live site updates in about a minute.
+- **Products**: photo grid with category filters and search. Add, edit, hide, delete and reorder products (arrows on each card); upload photos (resized automatically).
+- **Categories**: add, rename, reorder or delete collections, each with a banner photo, tagline and introduction. New categories get their own page (`category.html?c=<name>`) and appear in the menu, homepage and footer automatically. A category can only be deleted once it has no products.
+- **Settings**: phone, email, location, Instagram, LinkedIn and the Web3Forms key.
+- Changes are kept in the page until you click **Publish to website**, which saves everything to this GitHub repo in one commit. The live site updates in about a minute.
 
-Sign-in uses GitHub. Only GitHub accounts with write access to `RahulGuwalani14/Oh-Good` can save changes. To give someone else admin access, add them as a collaborator on the repo.
+Sign-in uses GitHub. Only GitHub accounts with write access to `RahulGuwalani14/Oh-Good` can publish. To give someone else access, add them as a collaborator on the repo.
 
-Data files: products in `data/products.json`, settings in `data/settings.json`, photos in `images/products/`.
+Data files: `data/products.json`, `data/categories.json`, `data/settings.json`; photos in `images/products/` and `images/banners/`.
 
-One-time setup: a GitHub OAuth App ("OH GOOD! Admin") whose callback URL is `https://ohgood-gamma.vercel.app/api/callback`, with its Client ID and Client Secret saved in the Vercel project **ohgood** as the environment variables `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+One-time setup: a GitHub OAuth App ("OH GOOD! Admin") whose callback URL is `https://ohgood-gamma.vercel.app/api/callback`, with its Client ID and Client Secret saved in the Vercel project **ohgood** as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. The admin page signs in through that project (`AUTH_BASE` in `admin/admin.js`).
