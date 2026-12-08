@@ -652,7 +652,6 @@ p { margin: 0 0 1em; }
 .social-btn[data-icon] > svg { width: 20px; height: 20px; }
 .other-cats [data-icon] > svg { width: 22px; height: 22px; }
 
-.footer-copy { cursor: default; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 
 /* Collections dropdown (used when there are more than 4 categories) */
 .nav .has-menu { position: relative; }
@@ -666,3 +665,7 @@ p { margin: 0 0 1em; }
 .nav .submenu li { display: block; }
 .nav .submenu a { display: block; padding: 8px 18px; }
 .nav .submenu a::after { display: none; }
+
+/* Discreet admin login link in the footer */
+.admin-link { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 10px; vertical-align: middle; border-radius: 50%; color: rgba(248,244,236,.35); transition: color .3s, background .3s; }
+.admin-link:hover, .admin-link:focus-visible { color: var(--ivory); background: rgba(248,244,236,.1); }

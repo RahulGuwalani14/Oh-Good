@@ -89,7 +89,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Admin panel (`/admin`)
 
-A hidden **Catalogue Manager** at **https://oh-good.vercel.app/admin**. To reach it from the website, tap or click the "© OH GOOD! All rights reserved." line in the footer **5 times quickly** (within 3 seconds).
+A hidden **Catalogue Manager** at **https://oh-good.vercel.app/admin**. To reach it from the website, click the small **lock icon** at the bottom right of the footer.
 
 - **Products**: photo grid with category filters and search. Add, edit, hide, delete and reorder products (arrows on each card); upload photos (resized automatically).
 - **Categories**: add, rename, reorder or delete collections, each with a banner photo, tagline and introduction. New categories get their own page (`category.html?c=<name>`) and appear in the menu, homepage and footer automatically. A category can only be deleted once it has no products.
