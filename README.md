@@ -80,7 +80,7 @@ Phone, email, location, Instagram and LinkedIn are in `js/config.js`. **Set your
 
 Defined at the top of `css/style.css`:
 
-- Deep maroon `#6a1b2a` (primary), ivory `#f8f4ec` (background), muted sand and taupe neutrals.
+- Deep maroon `#4a031b` (primary, matched to the logo), ivory `#f8f4ec` (background), muted sand and taupe neutrals.
 - Headings: Cormorant Garamond. Body: Jost. Both from Google Fonts.
 
 ## Preview locally
