@@ -12,6 +12,27 @@
       location.replace(location.pathname + "/" + location.search + location.hash);
     }
   </script>
+  <script>
+    /* Sign-in without popups: the login button sends this window to GitHub and back. */
+    (function () {
+      var m = location.hash.match(/decap_token=([^&]+)/);
+      if (m) {
+        try {
+          localStorage.setItem("decap-cms-user", JSON.stringify({ token: decodeURIComponent(m[1]), backendName: "github" }));
+        } catch (e) {}
+        history.replaceState(null, "", location.pathname + "#/");
+      }
+      var realOpen = window.open;
+      window.open = function (url) {
+        if (typeof url === "string" && url.indexOf("/api/auth?") !== -1) {
+          var back = location.origin + location.pathname;
+          location.href = url + "&return=" + encodeURIComponent(back);
+          return { close: function () {}, focus: function () {}, closed: false };
+        }
+        return realOpen.apply(window, arguments);
+      };
+    })();
+  </script>
 </head>
 <body>
   <!-- Decap CMS: edits data/products.json, data/settings.json and uploads images, committing to GitHub. -->

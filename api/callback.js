@@ -1,5 +1,7 @@
 // GitHub OAuth callback for the admin panel (Decap CMS).
 // Exchanges the code for a token and hands it to the admin window.
+const { safeReturn } = require("./auth.js");
+
 function page(status, payload) {
   const message = `authorization:github:${status}:${JSON.stringify(payload)}`;
   return `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px">
@@ -25,9 +27,13 @@ function readCookie(req, name) {
 
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader("Set-Cookie", "oauth_state=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  res.setHeader("Set-Cookie", [
+    "oauth_state=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+    "oauth_return=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+  ]);
   const { code, state } = req.query || {};
   const expected = readCookie(req, "oauth_state");
+  const ret = safeReturn(readCookie(req, "oauth_return"));
   if (!code || !state || !expected || state !== expected) {
     res.status(400).send(page("error", { message: "Invalid sign-in request." }));
     return;
@@ -44,6 +50,13 @@ module.exports = async (req, res) => {
     });
     const data = await r.json();
     if (!data.access_token) throw new Error(data.error_description || "No token returned");
+    if (ret) {
+      // Redirect mode: hand the token to the admin page in the URL fragment
+      // (never sent to any server); the admin page stores it and clears the URL.
+      res.writeHead(302, { Location: ret + "#decap_token=" + encodeURIComponent(data.access_token) });
+      res.end();
+      return;
+    }
     res.status(200).send(page("success", { token: data.access_token, provider: "github" }));
   } catch (err) {
     res.status(500).send(page("error", { message: String(err.message || err) }));
