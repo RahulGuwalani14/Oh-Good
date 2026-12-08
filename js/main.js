@@ -7,9 +7,39 @@
 (function () {
   "use strict";
 
+  function getJSON(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(url + " " + r.status);
+      return r.json();
+    });
+  }
+
+  /* Load products and settings saved by the admin panel, then build the page. */
+  Promise.all([
+    getJSON("data/products.json").catch(function () { return null; }),
+    getJSON("data/settings.json").catch(function () { return null; })
+  ]).then(function (res) {
+    var cfg = window.OHGOOD_CONFIG || {};
+    var s = res[1];
+    if (s) {
+      ["web3formsAccessKey", "email", "phone", "location"].forEach(function (k) { if (s[k]) cfg[k] = s[k]; });
+      cfg.social = cfg.social || {};
+      if (s.instagram) cfg.social.instagram = s.instagram;
+      if (s.linkedin) cfg.social.linkedin = s.linkedin;
+    }
+    window.OHGOOD_CONFIG = cfg;
+    window.OHGOOD_PRODUCTS = (res[0] && res[0].products) || window.OHGOOD_PRODUCTS || [];
+    boot();
+  });
+
+  function slugify(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function boot() {
   var CFG = window.OHGOOD_CONFIG || {};
   var CATS = window.OHGOOD_CATEGORIES || {};
-  var PRODUCTS = window.OHGOOD_PRODUCTS || [];
+  var PRODUCTS = (window.OHGOOD_PRODUCTS || []).filter(function (p) { return p && p.name && !p.hidden; });
   var page = document.body.getAttribute("data-page") || "";
 
   document.documentElement.classList.remove("no-js");
@@ -152,7 +182,7 @@
       ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="1000">'
       : "";
     return (
-      '<article class="product-card reveal" id="' + esc(p.id) + '">' +
+      '<article class="product-card reveal" id="' + esc(p.id || slugify(p.name)) + '">' +
         '<div class="product-media">' + img +
           '<button type="button" class="btn btn--light quick-enquire" data-enquire="' + esc(p.name) + '">Enquire Now</button>' +
         "</div>" +
@@ -450,5 +480,6 @@
     reveals.forEach(function (r) { io.observe(r); });
   } else {
     reveals.forEach(function (r) { r.classList.add("is-in"); });
+  }
   }
 })();

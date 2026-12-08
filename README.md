@@ -24,7 +24,7 @@ Both forms send through [Web3Forms](https://web3forms.com), a free form-to-email
 
 1. Open https://web3forms.com and enter **ohgoodindia@gmail.com** under "Create your Access Key".
 2. Web3Forms emails an access key to that inbox. Copy it.
-3. Open `js/config.js` and replace `YOUR_WEB3FORMS_ACCESS_KEY` with the key.
+3. In the admin, open Site Settings and paste the key into "Web3Forms access key" (or edit `data/settings.json`).
 4. Publish the change. Submit one test enquiry and check the inbox (and the spam folder the first time).
 
 Until the key is set, the forms show an error with your phone and email instead of pretending to send. The free plan has a monthly submission allowance that comfortably covers enquiry volumes; see web3forms.com for current limits.
@@ -39,7 +39,7 @@ Optionally add a square `images/brand/favicon.png` (512×512) for the browser ta
 
 ## 3. Manage products
 
-All products live in **`js/products.js`**. Each product looks like this:
+All products live in **`data/products.json`**. Each product looks like this:
 
 ```js
 {
@@ -65,16 +65,16 @@ You can edit the file directly on GitHub: open it, click the pencil icon, make c
 
 Placeholder images are the beige SVGs that say "Replace with…". Upload your photos and point to them:
 
-- **Products**: upload to `images/products/`, then set the product's `image` in `js/products.js`. Portrait 4:5 photos around 1200×1500px look best. Keep each file under ~300 KB (use https://squoosh.app to compress).
+- **Products**: upload to `images/products/`, then set the product's `image` in the admin (or `data/products.json`). Portrait 4:5 photos around 1200×1500px look best. Keep each file under ~300 KB (use https://squoosh.app to compress).
 - **Category banners**: `images/banners/corporate.svg`, `wedding.svg`, `festive.svg` (used on the homepage tiles and at the top of each category page). Landscape, about 2000×1250px.
 - **Homepage**: `hero-main.svg` (portrait), `hero-detail.svg` (square), `custom-gifting.svg` (landscape).
 - **About page**: `about.svg` (portrait).
 
-To swap one, upload your photo (e.g. `corporate.jpg`) and change the matching `src="images/banners/corporate.svg"` in the HTML, or the `banner`/`image` path in `js/products.js`.
+To swap one, upload your photo (e.g. `corporate.jpg`) and change the matching `src="images/banners/corporate.svg"` in the HTML, or the `banner` path in `js/categories.js`.
 
 ## 5. Contact details and social links
 
-Phone, email, location, Instagram and LinkedIn are in `js/config.js`. **Set your LinkedIn URL there**; it currently points to linkedin.com.
+Phone, email, location, Instagram and LinkedIn are in the admin under Site Settings (`data/settings.json`). **Set your LinkedIn URL there**; it currently points to linkedin.com.
 
 ## Colours and fonts
 

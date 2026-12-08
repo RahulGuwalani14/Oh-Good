@@ -1,6 +1,8 @@
 /* =========================================================
-   OH GOOD! — Site settings
-   Edit the values below. No other code needs to change.
+   OH GOOD! — Built-in defaults
+   Contact details, social links and the Web3Forms key are managed
+   in the admin panel (/admin → Site Settings), which saves them to
+   data/settings.json. Values there override the ones below.
    ========================================================= */
 
 window.OHGOOD_CONFIG = {
