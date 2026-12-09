@@ -5,6 +5,8 @@
 const crypto = require("crypto");
 
 const ALLOWED_ORIGINS = [
+  "https://www.ohgoodindia.com",
+  "https://ohgoodindia.com",
   "https://oh-good.vercel.app",
   "https://ohgood-gamma.vercel.app",
   "https://rahulguwalani14.github.io",

@@ -6,7 +6,10 @@
 
   var REPO = "RahulGuwalani14/Oh-Good";
   var BRANCH = "main";
-  var AUTH_BASE = "https://ohgood-gamma.vercel.app"; // Vercel project holding the GitHub login keys
+  /* Sign-in runs on the Vercel project "ohgood" (it holds the GitHub login keys).
+     On ohgoodindia.com that is this same site; elsewhere use its vercel.app address. */
+  var AUTH_BASE = /(^|\.)ohgoodindia\.com$|^ohgood-gamma\.vercel\.app$/.test(location.hostname)
+    ? location.origin : "https://ohgood-gamma.vercel.app";
   var TOKEN_KEY = "ohgood-admin-token";
   var API = "https://api.github.com";
   /* Categories are editable; CATS / CAT_KEYS are rebuilt from state.categories */

@@ -1,5 +1,7 @@
 # OH GOOD! — Website
 
+Live at **https://www.ohgoodindia.com** (Vercel project `ohgood`).
+
 Premium static website for **OH GOOD!**, bulk gifting from Bhopal, delivering PAN India.
 *Thoughtful Gifting for Every Occasion.*
 
@@ -89,7 +91,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Admin panel (`/admin`)
 
-A hidden **Catalogue Manager** at **https://oh-good.vercel.app/admin**. To reach it from the website, click the small **lock icon** at the bottom right of the footer.
+A hidden **Catalogue Manager** at **https://www.ohgoodindia.com/admin**. To reach it from the website, click the small **lock icon** at the bottom right of the footer.
 
 - **Products**: photo grid with category filters and search. Add, edit, hide, delete and reorder products (arrows on each card); upload photos (resized automatically).
 - **Categories**: add, rename, reorder or delete collections, each with a banner photo, tagline and introduction. New categories get their own page (`category.html?c=<name>`) and appear in the menu, homepage and footer automatically. A category can only be deleted once it has no products.
@@ -100,4 +102,4 @@ Sign-in uses GitHub. Only GitHub accounts with write access to `RahulGuwalani14/
 
 Data files: `data/products.json`, `data/categories.json`, `data/settings.json`; photos in `images/products/` and `images/banners/`.
 
-One-time setup: a GitHub OAuth App ("OH GOOD! Admin") whose callback URL is `https://ohgood-gamma.vercel.app/api/callback`, with its Client ID and Client Secret saved in the Vercel project **ohgood** as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. The admin page signs in through that project (`AUTH_BASE` in `admin/admin.js`).
+One-time setup: a GitHub OAuth App ("OH GOOD! Admin") whose callback URLs are `https://www.ohgoodindia.com/api/callback` (plus the ohgoodindia.com, ohgood-gamma.vercel.app and oh-good.vercel.app equivalents), with its Client ID and Client Secret saved in the Vercel project **ohgood** as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`. The admin page signs in through that project (`AUTH_BASE` in `admin/admin.js`).
