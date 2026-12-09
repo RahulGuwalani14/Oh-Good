@@ -58,19 +58,9 @@
       </div>
     </section>
 
-    <!-- Featured: one section, a tab per collection -->
-    <section class="section section--tight section--warm">
-      <div class="wrap">
-        <div class="section-head-row reveal">
-          <div class="section-head">
-            <span class="eyebrow">Featured</span>
-            <h2 class="h2">Pieces our clients love</h2>
-          </div>
-          <div class="ftabs" role="tablist" aria-label="Featured collections" data-featured-tabs></div>
-        </div>
-        <div class="product-row" data-featured-row></div>
-      </div>
-    </section>
+    <!-- Each collection continues the page as you scroll (built from data/categories.json + products.json) -->
+    <nav class="jump" data-jump aria-label="Jump to a collection"></nav>
+    <div data-category-sections></div>
 
     <!-- Why + CTA in one band -->
     <section class="section section--tight section--maroon">

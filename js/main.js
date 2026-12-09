@@ -230,7 +230,7 @@
   if (tilesEl) {
     tilesEl.innerHTML = CAT_KEYS.map(function (k, i) {
       var c = CATS[k];
-      return '<a class="category-tile reveal" href="' + esc(c.page) + '">' +
+      return '<a class="category-tile reveal" href="' + (document.querySelector("[data-category-sections]") ? "#c-" + esc(k) : esc(c.page)) + '">' +
         (c.banner ? '<img src="' + esc(c.banner) + '" alt="' + esc(c.title) + ' collection" loading="lazy">' : "") +
         '<div class="tile-copy"><span class="tile-num">' + (i < 9 ? "0" : "") + (i + 1) + "</span><h3>" + esc(c.title) + "</h3>" +
         '<span class="tile-link">Explore ' + ARROW + "</span></div></a>";
@@ -276,6 +276,39 @@
       showRow(fkeys[0]);
     } else {
       rowEl.closest("section").style.display = "none";
+    }
+  }
+  var secEl = document.querySelector("[data-category-sections]");
+  if (secEl) {
+    secEl.innerHTML = CAT_KEYS.map(function (k, i) {
+      var c = CATS[k];
+      return '<section class="cat-section' + (i % 2 ? " section--warm" : "") + '" id="c-' + esc(k) + '" data-sec="' + esc(k) + '"><div class="wrap">' +
+        '<div class="cat-head reveal"><div><span class="eyebrow">' + esc(c.kicker || "") + "</span>" +
+        '<h2 class="display cat-title">' + esc(c.title) + "</h2>" +
+        '<p class="lede">' + esc(c.intro || "") + "</p></div>" +
+        (c.banner ? '<div class="cat-banner"><img src="' + esc(c.banner) + '" alt="' + esc(c.title) + ' by OH GOOD!" loading="lazy"></div>' : "") + "</div>" +
+        '<p class="bulk-note reveal"><span>&#10022;</span><span><strong>Bulk orders only.</strong> From 50 units, customised to your requirement.</span></p>' +
+        '<div class="product-grid" data-products="' + esc(k) + '"></div>' +
+        '<div class="cat-foot reveal"><button type="button" class="btn" data-enquire="Custom ' + esc(c.title) + ' Requirement">Share Your Requirement</button></div>' +
+        "</div></section>";
+    }).join("");
+    var jump = document.querySelector("[data-jump]");
+    if (jump) {
+      jump.innerHTML = CAT_KEYS.map(function (k) {
+        return '<a href="#c-' + esc(k) + '" data-j="' + esc(k) + '">' + esc(CATS[k].title) + "</a>";
+      }).join("");
+      if ("IntersectionObserver" in window) {
+        var jo = new IntersectionObserver(function (ents) {
+          ents.forEach(function (en) {
+            if (en.isIntersecting) jump.querySelectorAll("a").forEach(function (a) {
+              var on = a.getAttribute("data-j") === en.target.getAttribute("data-sec");
+              a.classList.toggle("is-on", on);
+              if (on && jump.scrollWidth > jump.clientWidth) jump.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
+            });
+          });
+        }, { rootMargin: "-40% 0px -55% 0px" });
+        secEl.querySelectorAll("[data-sec]").forEach(function (s) { jo.observe(s); });
+      }
     }
   }
   if (currentCat && CATS[currentCat]) {
