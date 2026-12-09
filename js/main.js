@@ -250,6 +250,35 @@
         '<div class="product-grid" data-products="featured:' + esc(k) + '" data-limit="3"></div></div></section>';
     }).join("");
   }
+  var ribbonEl = document.querySelector("[data-ribbon]");
+  if (ribbonEl) {
+    var words = CAT_KEYS.map(function (k) { return CATS[k].title; }).concat(["Customised with your logo", "PAN India delivery"]);
+    var run = words.map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
+    ribbonEl.innerHTML = run + run;
+  }
+  var tabsEl = document.querySelector("[data-featured-tabs]");
+  var rowEl = document.querySelector("[data-featured-row]");
+  if (tabsEl && rowEl) {
+    var fkeys = CAT_KEYS.filter(function (k) {
+      return PRODUCTS.some(function (p) { return p.category === k && p.featured; });
+    });
+    var showRow = function (k) {
+      var list = PRODUCTS.filter(function (p) { return p.category === k && p.featured; }).slice(0, 4);
+      rowEl.innerHTML = list.map(function (p) { return productCard(p).replace("product-card reveal", "product-card"); }).join("");
+      tabsEl.querySelectorAll(".ftab").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-k") === k ? "true" : "false"); });
+    };
+    if (fkeys.length) {
+      tabsEl.innerHTML = fkeys.map(function (k) {
+        return '<button type="button" class="ftab" role="tab" data-k="' + esc(k) + '">' + esc(CATS[k].title) + "</button>";
+      }).join("");
+      tabsEl.addEventListener("click", function (e) {
+        var b = e.target.closest(".ftab"); if (b) showRow(b.getAttribute("data-k"));
+      });
+      showRow(fkeys[0]);
+    } else {
+      rowEl.closest("section").style.display = "none";
+    }
+  }
   if (currentCat && CATS[currentCat]) {
     var cc = CATS[currentCat];
     document.querySelectorAll("[data-cat-field]").forEach(function (el) {

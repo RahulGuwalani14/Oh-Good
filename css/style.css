@@ -669,3 +669,77 @@ p { margin: 0 0 1em; }
 /* Discreet admin login link in the footer */
 .admin-link { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 10px; vertical-align: middle; border-radius: 50%; color: rgba(248,244,236,.35); transition: color .3s, background .3s; }
 .admin-link:hover, .admin-link:focus-visible { color: var(--ivory); background: rgba(248,244,236,.1); }
+
+/* =========================================================
+   Homepage v2: compact & creative
+   ========================================================= */
+.hero2 { padding: 28px 0 40px; overflow: hidden; }
+.hero2-grid { display: grid; gap: 36px; align-items: center; }
+.hero2-copy .display { font-size: clamp(40px, 6.6vw, 76px); margin-bottom: 16px; }
+.hero2-copy .lede { margin-bottom: 0; }
+.hero2-art { position: relative; height: clamp(340px, 46vw, 520px); }
+.arch { position: absolute; overflow: hidden; background: var(--sand); border-radius: 999px 999px 4px 4px; }
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.arch--lg { right: 0; top: 0; width: 62%; height: 100%; }
+.arch--sm { left: 4%; bottom: 0; width: 40%; height: 62%; border: 8px solid var(--ivory); }
+.seal { position: absolute; left: 10%; top: 6%; width: 112px; height: 112px; border-radius: 50%; background: var(--maroon); color: var(--ivory); display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(51,1,15,.5); }
+.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: seal-spin 22s linear infinite; }
+.seal text { fill: var(--sand); font: 500 9.2px var(--font-body); letter-spacing: 2.2px; }
+.seal span { font-family: var(--font-display); font-size: 30px; line-height: 1; text-align: center; }
+.seal small { display: block; font-family: var(--font-body); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-top: 2px; }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+@media (min-width: 900px) {
+  .hero2 { padding: 48px 0 64px; }
+  .hero2-grid { grid-template-columns: 1.1fr 1fr; gap: 64px; }
+}
+
+.ribbon { background: var(--maroon); color: var(--sand); overflow: hidden; padding: 14px 0; }
+.ribbon-track { display: flex; width: max-content; animation: ribbon 30s linear infinite; }
+.ribbon-track span { font-family: var(--font-display); font-style: italic; font-size: clamp(20px, 2.4vw, 28px); white-space: nowrap; padding: 0 22px; }
+.ribbon-track span::after { content: "✦"; font-style: normal; font-size: .55em; margin-left: 44px; vertical-align: middle; color: var(--gold); }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+
+/* Arched collection tiles */
+.arch-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+.arch-grid::-webkit-scrollbar { display: none; }
+.arch-grid .category-tile { aspect-ratio: 3 / 4; border-radius: 999px 999px 4px 4px; scroll-snap-align: start; transform: none !important; }
+.arch-grid .category-tile .tile-copy { padding: 22px; text-align: center; }
+.arch-grid .category-tile h3 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 10px; }
+.arch-grid .category-tile .tile-num { display: none; }
+@media (min-width: 900px) { .arch-grid { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); overflow: visible; gap: 24px; } }
+
+/* Featured tabs + row */
+.ftabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.ftab { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 9px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); transition: all .25s var(--ease); }
+.ftab:hover { border-color: var(--maroon); color: var(--maroon); }
+.ftab[aria-selected="true"] { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.product-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 72%); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+.product-row::-webkit-scrollbar { display: none; }
+.product-row > * { scroll-snap-align: start; }
+.product-row .product-card { animation: fade-up .5s var(--ease) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (min-width: 600px) { .product-row { grid-auto-columns: minmax(220px, 44%); } }
+@media (min-width: 900px) { .product-row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 28px; } }
+
+/* Why + CTA band */
+.why2 { display: grid; gap: 36px; align-items: center; }
+.why2-copy p { color: rgba(248,244,236,.75); max-width: 460px; margin-bottom: 26px; }
+.why2-copy .h2 { margin-bottom: 16px; }
+.why2-copy .h2 em { color: var(--sand); }
+.why2-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(248,244,236,.2); }
+.why2-list li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 16px 0; border-bottom: 1px solid rgba(248,244,236,.2); color: rgba(248,244,236,.7); font-size: 14px; }
+.why2-list span { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--gold); line-height: 1.2; }
+.why2-list strong { display: block; color: var(--ivory); font-weight: 400; font-size: 16px; }
+.btn--ghost-light { background: transparent; color: var(--ivory); border-color: rgba(248,244,236,.5); }
+.btn--ghost-light:hover { background: var(--ivory); color: var(--maroon); }
+@media (min-width: 900px) { .why2 { grid-template-columns: 1fr 1fr; gap: 80px; } .why2-list { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+@media (prefers-reduced-motion: reduce) { .ribbon-track, .seal svg { animation: none; } }
+@media (min-width: 900px) {
+  .arch-grid .category-tile { aspect-ratio: 4 / 5; }
+  .product-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+@media (max-width: 899px) {
+  .ftabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+  .ftabs::-webkit-scrollbar { display: none; }
+  .ftab { white-space: nowrap; flex: none; }
+}
