@@ -292,23 +292,17 @@
         '<div class="cat-foot reveal"><button type="button" class="btn" data-enquire="Custom ' + esc(c.title) + ' Requirement">Share Your Requirement</button></div>' +
         "</div></section>";
     }).join("");
-    var jump = document.querySelector("[data-jump]");
-    if (jump) {
-      jump.innerHTML = CAT_KEYS.map(function (k) {
-        return '<a href="#c-' + esc(k) + '" data-j="' + esc(k) + '">' + esc(CATS[k].title) + "</a>";
-      }).join("");
-      if ("IntersectionObserver" in window) {
-        var jo = new IntersectionObserver(function (ents) {
-          ents.forEach(function (en) {
-            if (en.isIntersecting) jump.querySelectorAll("a").forEach(function (a) {
-              var on = a.getAttribute("data-j") === en.target.getAttribute("data-sec");
-              a.classList.toggle("is-on", on);
-              if (on && jump.scrollWidth > jump.clientWidth) jump.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
-            });
+    if ("IntersectionObserver" in window) {
+      var jo = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var k = en.target.getAttribute("data-sec");
+          document.querySelectorAll(".site-header a[href^='index.html#c-']").forEach(function (a) {
+            if (a.getAttribute("href") === "index.html#c-" + k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
           });
-        }, { rootMargin: "-40% 0px -55% 0px" });
-        secEl.querySelectorAll("[data-sec]").forEach(function (s) { jo.observe(s); });
-      }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      secEl.querySelectorAll("[data-sec]").forEach(function (s) { jo.observe(s); });
     }
   }
   if (secEl && location.hash.indexOf("#c-") === 0) {
