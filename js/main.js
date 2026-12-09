@@ -130,6 +130,9 @@
         '<button type="button" class="btn header-cta" data-enquire="">Enquire Now</button>' +
         '<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>' +
       "</div>" +
+      '<nav class="nav-strip" aria-label="Collections">' + NAV.filter(function (n) { return n.key === "home" || CAT_KEYS.indexOf(n.key) !== -1; }).map(function (n) {
+        return '<a href="' + esc(n.href) + '"' + (n.key === page ? ' aria-current="page"' : "") + ">" + esc(n.key === "home" ? "Home" : n.label) + "</a>";
+      }).join("") + "</nav>" +
       '<div class="mobile-menu" id="mobile-menu" aria-hidden="true">' +
         "<ul>" + NAV.map(function (n) {
           return '<li><a href="' + n.href + '"' + (n.key === page ? ' aria-current="page"' : "") + ">" + n.label + ICON.arrow.replace('aria-hidden="true"', 'aria-hidden="true" width="18" height="18"') + "</a></li>";
@@ -309,7 +312,11 @@
       navLinks.forEach(function (a) {
         var h = a.getAttribute("href");
         if (h === "index.html" || (h || "").indexOf("index.html#c-") === 0) {
-          if (h === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+          if (h === key) {
+            a.setAttribute("aria-current", "page");
+            var st = a.closest(".nav-strip");
+            if (st && st.scrollWidth > st.clientWidth) st.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+          } else a.removeAttribute("aria-current");
         }
       });
     };

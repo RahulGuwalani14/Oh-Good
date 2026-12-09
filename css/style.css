@@ -758,3 +758,18 @@ p { margin: 0 0 1em; }
   .product-card h3 { font-size: 20px; }
   .btn { min-height: 46px; }
 }
+
+/* Mobile/tablet: collection links stay visible under the logo bar */
+.nav-strip { display: flex; gap: 8px; overflow-x: auto; padding: 8px var(--gutter) 10px; border-top: 1px solid var(--line); scrollbar-width: none; }
+.nav-strip::-webkit-scrollbar { display: none; }
+.nav-strip a { flex: none; white-space: nowrap; min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
+.nav-strip a[aria-current="page"] { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+@media (min-width: 1180px) { .nav-strip { display: none; } }
+@media (max-width: 1179px) { .cat-section { scroll-margin-top: calc(var(--header-h) + 56px); } }
+@media (max-width: 1179px) {
+  :root { --header-h: 64px; }
+  .brand img { height: 46px; }
+  .nav-strip { padding-top: 6px; padding-bottom: 8px; }
+  .nav-strip a { min-height: 36px; }
+  .cat-section { scroll-margin-top: calc(var(--header-h) + 52px); }
+}
