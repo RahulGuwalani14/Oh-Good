@@ -39,6 +39,7 @@
       cfg.social = cfg.social || {};
       if (s.instagram) cfg.social.instagram = s.instagram;
       if (s.linkedin) cfg.social.linkedin = s.linkedin;
+      cfg.homeImages = s.homeImages || {};
     }
     window.OHGOOD_CONFIG = cfg;
     window.OHGOOD_PRODUCTS = (res[0] && res[0].products) || window.OHGOOD_PRODUCTS || [];
@@ -249,6 +250,10 @@
         '<div class="product-grid" data-products="featured:' + esc(k) + '" data-limit="3"></div></div></section>';
     }).join("");
   }
+  document.querySelectorAll("[data-home-img]").forEach(function (im) {
+    var p = (CFG.homeImages || {})[im.getAttribute("data-home-img")];
+    if (p) im.src = p;
+  });
   var ribbonEl = document.querySelector("[data-ribbon]");
   if (ribbonEl) {
     var words = CAT_KEYS.map(function (k) { return CATS[k].title; }).concat(["Customised with your logo", "PAN India delivery"]);

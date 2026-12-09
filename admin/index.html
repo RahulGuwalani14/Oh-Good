@@ -41,6 +41,7 @@
         <nav class="tabs" role="tablist">
           <button role="tab" class="tab is-active" data-tab="products" aria-selected="true">Products</button>
           <button role="tab" class="tab" data-tab="categories" aria-selected="false">Categories</button>
+          <button role="tab" class="tab" data-tab="home" aria-selected="false">Homepage</button>
           <button role="tab" class="tab" data-tab="settings" aria-selected="false">Settings</button>
         </nav>
         <div class="topbar-right">
@@ -80,6 +81,19 @@
           <button type="button" class="btn" id="add-cat-btn">+ Add category</button>
         </div>
         <div class="cat-list" id="cat-list"></div>
+      </section>
+
+      <!-- Homepage images -->
+      <section id="tab-home" class="panel" hidden>
+        <div class="panel-head">
+          <div>
+            <h1>Homepage images</h1>
+            <p class="muted">Photos shown at the top of the homepage. Collection banners are under Categories, and product photos are under Products.</p>
+          </div>
+        </div>
+        <div class="cat-list" id="home-list"></div>
+        <p class="form-error" id="home-error" role="alert"></p>
+        <input type="file" id="home-input" accept="image/*" hidden>
       </section>
 
       <!-- Settings -->

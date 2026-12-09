@@ -142,6 +142,7 @@
       state.settingsOriginal = JSON.stringify(s);
       state.pendingImages = {};
       fillSettings();
+      renderHome();
       renderAll();
     });
   }
@@ -464,6 +465,44 @@
     toast("Category removed. Click Publish to update the website.");
   });
 
+  /* ---------- Homepage images ---------- */
+  var HOME_SLOTS = [
+    { key: "heroMain", title: "Hero · large photo", hint: "Tall arch at the top of the homepage. A portrait photo works best.", fallback: "images/banners/hero-main.svg", max: 1600 },
+    { key: "heroDetail", title: "Hero · small photo", hint: "Smaller arch overlapping the large one. A square photo works best.", fallback: "images/banners/hero-detail.svg", max: 1200 }
+  ];
+  var homeTarget = null;
+  function homeImages() { return state.settings.homeImages || {}; }
+  function renderHome() {
+    var hi = homeImages();
+    $("#home-list").innerHTML = HOME_SLOTS.map(function (s) {
+      var custom = !!hi[s.key];
+      return '<div class="ccard"><div class="ccard-thumb"><img src="' + esc(imgSrc(hi[s.key] || s.fallback)) + '" alt=""></div>' +
+        "<div><h3>" + esc(s.title) + "</h3><p>" + esc(s.hint) + (custom ? "" : " Currently the placeholder.") + "</p></div>" +
+        '<div class="ccard-actions"><button type="button" class="btn btn--ghost" data-home-change="' + s.key + '">' + (custom ? "Change photo" : "Upload photo") + "</button>" +
+        (custom ? '<button type="button" class="btn btn--ghost" data-home-reset="' + s.key + '">Reset</button>' : "") + "</div></div>";
+    }).join("");
+  }
+  $("#home-list").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-home-change]"), r = e.target.closest("[data-home-reset]");
+    if (c) { homeTarget = c.getAttribute("data-home-change"); $("#home-input").click(); }
+    if (r) {
+      var next = Object.assign({}, homeImages()); delete next[r.getAttribute("data-home-reset")];
+      state.settings.homeImages = next; renderHome(); renderPublishBar();
+    }
+  });
+  $("#home-input").addEventListener("change", function (e) {
+    var file = e.target.files[0]; e.target.value = "";
+    var slot = HOME_SLOTS.filter(function (s) { return s.key === homeTarget; })[0];
+    if (!file || !slot) return;
+    $("#home-error").textContent = "";
+    processImage(file, slot.max, $("#home-error"), function (dataUrl) {
+      var path = "images/home/" + slot.key + "-" + Date.now().toString(36) + ".jpg";
+      state.pendingImages[path] = dataUrl.split(",")[1];
+      var next = Object.assign({}, homeImages()); next[slot.key] = path;
+      state.settings.homeImages = next; renderHome(); renderPublishBar();
+    });
+  });
+
   /* ---------- Settings ---------- */
   var SETTINGS_FIELDS = ["phone", "email", "location", "instagram", "linkedin", "web3formsAccessKey"];
   function fillSettings() {
@@ -487,6 +526,7 @@
     $("#tab-products").hidden = name !== "products";
     $("#tab-settings").hidden = name !== "settings";
     $("#tab-categories").hidden = name !== "categories";
+    $("#tab-home").hidden = name !== "home";
   });
 
   /* ---------- Publish: one commit with JSON + new photos ---------- */
@@ -494,7 +534,8 @@
     state.products = JSON.parse(state.original);
     state.categories = JSON.parse(state.catOriginal);
     state.pendingImages = {};
-    fillSettings(); renderAll();
+    state.settings = JSON.parse(state.settingsOriginal);
+    fillSettings(); renderHome(); renderAll();
     toast("Changes discarded.");
   });
 
@@ -506,6 +547,8 @@
     var used = {};
     state.products.forEach(function (p) { used[p.image] = true; });
     state.categories.forEach(function (c) { used[c.banner] = true; });
+    var hi = state.settings.homeImages || {};
+    Object.keys(hi).forEach(function (k) { used[hi[k]] = true; });
     Object.keys(state.pendingImages).forEach(function (path) {
       if (used[path]) files.push({ path: path, content: state.pendingImages[path], encoding: "base64" });
     });
