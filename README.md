@@ -94,7 +94,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 A hidden **Catalogue Manager** at **https://www.ohgoodindia.com/admin**. To reach it from the website, click the small **lock icon** at the bottom right of the footer.
 
 - **Products**: photo grid with category filters and search. Add, edit, hide, delete and reorder products (arrows on each card); upload photos (resized automatically).
-- **Categories**: add, rename, reorder or delete collections, each with a banner photo, tagline and introduction. New categories get their own page (`category.html?c=<name>`) and appear in the menu, homepage and footer automatically. A category can only be deleted once it has no products.
+- **Categories**: add, rename, reorder or delete collections, each with a banner photo, tagline and introduction. New categories appear as their own section on the homepage, with a menu link that scrolls to it, and in the footer automatically. A category can only be deleted once it has no products.
 - **Settings**: phone, email, location, Instagram, LinkedIn and the Web3Forms key.
 - Changes are kept in the page until you click **Publish to website**, which saves everything to this GitHub repo in one commit. The live site updates in about a minute.
 

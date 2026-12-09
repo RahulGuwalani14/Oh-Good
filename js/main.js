@@ -27,7 +27,7 @@
         if (!c || !c.key || !c.title) return;
         cats[c.key] = {
           title: c.title, kicker: c.kicker || "", intro: c.intro || "", banner: c.banner || "",
-          page: LEGACY[c.key] || ("category.html?c=" + encodeURIComponent(c.key))
+          page: "index.html#c-" + c.key
         };
       });
       window.OHGOOD_CATEGORIES = cats;
@@ -310,6 +310,10 @@
         secEl.querySelectorAll("[data-sec]").forEach(function (s) { jo.observe(s); });
       }
     }
+  }
+  if (secEl && location.hash.indexOf("#c-") === 0) {
+    var tgt = document.getElementById(location.hash.slice(1));
+    if (tgt) setTimeout(function () { tgt.scrollIntoView(); }, 60);
   }
   if (currentCat && CATS[currentCat]) {
     var cc = CATS[currentCat];
