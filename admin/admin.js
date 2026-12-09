@@ -467,8 +467,8 @@
 
   /* ---------- Homepage images ---------- */
   var HOME_SLOTS = [
-    { key: "heroMain", title: "Hero · large photo", hint: "Tall arch at the top of the homepage. A portrait photo works best.", fallback: "images/banners/hero-main.svg", max: 1600 },
-    { key: "heroDetail", title: "Hero · small photo", hint: "Smaller arch overlapping the large one. A square photo works best.", fallback: "images/banners/hero-detail.svg", max: 1200 }
+    { key: "heroMain", title: "Hero · large photo", hint: "Tall arch at the top of the homepage. A portrait photo works best.", fallback: "images/banners/hero-main.jpg", max: 1600 },
+    { key: "heroDetail", title: "Hero · small photo", hint: "Smaller arch overlapping the large one. A square photo works best.", fallback: "images/banners/hero-detail.jpg", max: 1200 }
   ];
   var homeTarget = null;
   function homeImages() { return state.settings.homeImages || {}; }
