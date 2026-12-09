@@ -12,9 +12,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no database. It can
 | File | Page |
 | --- | --- |
 | `index.html` | Home |
-| `corporate-gifting.html` | Corporate Gifting |
-| `marriage-return-favours.html` | Marriage Return Favours |
-| `festive-gifting.html` | Festive Gifting |
+| _(collections)_ | Corporate, Marriage Return Favours and Festive Gifting are sections of the Home page
 | `about.html` | About Us |
 | `contact.html` | Contact Us (with general enquiry form) |
 
