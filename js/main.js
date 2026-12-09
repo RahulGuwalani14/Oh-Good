@@ -213,7 +213,6 @@
     return (
       '<article class="product-card reveal" id="' + esc(p.id || slugify(p.name)) + '">' +
         '<div class="product-media">' + img +
-          '<button type="button" class="btn btn--light quick-enquire" data-enquire="' + esc(p.name) + '">Enquire Now</button>' +
         "</div>" +
         '<p class="product-cat">' + esc(cat.title || "") + "</p>" +
         "<h3>" + esc(p.name) + "</h3>" +
