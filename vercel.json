@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/corporate-gifting.html", "destination": "/#c-corporate", "permanent": true },
+    { "source": "/marriage-return-favours.html", "destination": "/#c-wedding", "permanent": true },
+    { "source": "/festive-gifting.html", "destination": "/#c-festive", "permanent": true },
+    { "source": "/category.html", "destination": "/", "permanent": false }
+  ]
+}

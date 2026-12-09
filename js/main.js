@@ -292,18 +292,25 @@
         '<div class="cat-foot reveal"><button type="button" class="btn" data-enquire="Custom ' + esc(c.title) + ' Requirement">Share Your Requirement</button></div>' +
         "</div></section>";
     }).join("");
-    if ("IntersectionObserver" in window) {
-      var jo = new IntersectionObserver(function (ents) {
-        ents.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var k = en.target.getAttribute("data-sec");
-          document.querySelectorAll(".site-header a[href^='index.html#c-']").forEach(function (a) {
-            if (a.getAttribute("href") === "index.html#c-" + k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-          });
-        });
-      }, { rootMargin: "-40% 0px -55% 0px" });
-      secEl.querySelectorAll("[data-sec]").forEach(function (s) { jo.observe(s); });
-    }
+    var navLinks = document.querySelectorAll(".site-header a, .mobile-menu a");
+    var secs = Array.prototype.slice.call(secEl.querySelectorAll("[data-sec]"));
+    var homeKey = "index.html";
+    var lastKey = null;
+    var syncNav = function () {
+      var line = window.innerHeight * 0.4, key = homeKey;
+      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) key = "index.html#c-" + s.getAttribute("data-sec"); });
+      if (key === lastKey) return;
+      lastKey = key;
+      navLinks.forEach(function (a) {
+        var h = a.getAttribute("href");
+        if (h === "index.html" || (h || "").indexOf("index.html#c-") === 0) {
+          if (h === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+        }
+      });
+    };
+    window.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("resize", syncNav);
+    syncNav();
   }
   if (secEl && location.hash.indexOf("#c-") === 0) {
     var tgt = document.getElementById(location.hash.slice(1));
